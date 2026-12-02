@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM2 INTELIGENTE | Conecta al Instante - Tarjetas NFC</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para íconos modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#090d16',
+                        cardbg: '#111827',
+                        neoncyan: '#00f2fe',
+                        neonpurple: '#a855f7',
+                        whatsapp: '#25D366',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'ripple': 'ripple 2.8s infinite ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(-2deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(1deg)' },
+                        },
+                        ripple: {
+                            '0%': { transform: 'scale(0.85)', opacity: '0.7' },
+                            '100%': { transform: 'scale(2.3)', opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Efecto Glassmorphism refinado */
+        .glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 254, 0.5);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Texto con gradiente de marca */
+        .text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Brillo exclusivo para conversión WhatsApp */
+        .btn-whatsapp-glow {
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-whatsapp-glow:hover {
+            box-shadow: 0 0 38px rgba(37, 211, 102, 0.65);
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        /* Acabado 3D Metálico/Holográfico para la Tarjeta NFC */
+        .nfc-card-3d {
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(0, 242, 254, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, #1e293b 0%, #090d16 52%, #131c31 100%);
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.9),
+                0 0 30px -5px rgba(0, 242, 254, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .nfc-card-3d:hover {
+            box-shadow: 
+                0 35px 70px -15px rgba(0, 0, 0, 0.95),
+                0 0 40px -2px rgba(0, 242, 254, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        /* Textura sutil de fibra / líneas en tarjeta */
+        .card-micro-lines {
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.015) 0px,
+                rgba(255, 255, 255, 0.015) 1px,
+                transparent 1px,
+                transparent 6px
+            );
+        }
+
+        /* Fondo de cuadrícula tecnológica sutil */
+        .bg-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-grid selection:bg-neoncyan selection:text-darkbg antialiased">
+
+    <!-- Halos ambientales de fondo -->
+    <div class="fixed top-0 left-1/4 w-[28rem] h-[28rem] bg-neoncyan/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-1/4 right-1/4 w-[28rem] h-[28rem] bg-neonpurple/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="fixed top-0 w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo MM2 Inteligente (Isotipo Microchip con M) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900/90 border border-neoncyan/40 flex items-center justify-center shadow-lg shadow-neoncyan/15 group-hover:scale-105 transition-transform p-1.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MM2 Inteligente">
+                            <defs>
+                                <linearGradient id="chipGradHeader" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#00f2fe"/>
+                                    <stop offset="55%" stop-color="#38bdf8"/>
+                                    <stop offset="100%" stop-color="#a855f7"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Pines superiores -->
+                            <rect x="21" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="30.25" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="39.5" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <!-- Pines inferiores -->
+                            <rect x="21" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="30.25" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="39.5" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <!-- Pines izquierdos -->
+                            <rect x="4" y="21" width="8" height="3.5" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="4" y="30.25" width="8" height="3.5" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="4" y="39.5" width="8" height="3.5" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <!-- Pines derechos -->
+                            <rect x="52" y="21" width="8" height="3.5" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="52" y="30.25" width="8" height="3.5" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <rect x="52" y="39.5" width="8" height="3.5" rx="1.5" fill="url(#chipGradHeader)"/>
+                            <!-- Marco exterior del chip -->
+                            <rect x="13" y="13" width="38" height="38" rx="6" stroke="url(#chipGradHeader)" stroke-width="4" fill="#090d16"/>
+                            <!-- Letra M central -->
+                            <path d="M21 42V22H25.2L32 32.5L38.8 22H43V42H38.8V29.2L32 39.4L25.2 29.2V42H21Z" fill="url(#chipGradHeader)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-wide text-white block leading-none">MM2</span>
+                        <span class="text-[11px] font-semibold tracking-[0.22em] text-neoncyan uppercase">INTELIGENTE</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#que-es" class="hover:text-neoncyan transition-colors">¿Para qué sirve?</a>
+                    <a href="#como-funciona" class="hover:text-neoncyan transition-colors">¿Cómo funciona?</a>
+                    <a href="#beneficios" class="hover:text-neoncyan transition-colors">Beneficios</a>
+                    <a href="#cotizar" class="hover:text-neoncyan transition-colors">Cotizador</a>
+                </nav>
+
+                <!-- Acción Header -->
+                <div class="flex items-center gap-3">
+                    <a href="#cotizar" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-neoncyan/40 text-white font-semibold text-sm transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles text-neoncyan"></i>
+                        <span>Cotizar Tarjeta</span>
+                    </a>
+                    <!-- Botón menú móvil -->
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#que-es" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neoncyan font-medium">¿Para qué sirve?</a>
+            <a href="#como-funciona" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neoncyan font-medium">¿Cómo funciona?</a>
+            <a href="#beneficios" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neoncyan font-medium">Beneficios</a>
+            <a href="#cotizar" class="block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-neoncyan font-medium">Cotizador Rápido</a>
+            <a href="https://wa.me/5218689071142?text=%C2%A1Hola%20MM2%20Inteligente!%20Me%20interesa%20cotizar%20una%20tarjeta%20inteligente%20con%20chip%20NFC%20para%20conectar%20al%20instante." target="_blank" rel="noopener noreferrer" class="mt-3 flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-whatsapp text-darkbg font-bold">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>WhatsApp: 868 907 1142</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Columna Izquierda: Textos y CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass border border-neoncyan/30 text-neoncyan text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neoncyan opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neoncyan"></span>
+                        </span>
+                        <span>Tecnología NFC de Nueva Generación</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="font-display font-bold text-base sm:text-lg tracking-[0.22em] text-neonpurple uppercase">
+                            MM2 INTELIGENTE
+                        </p>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.06]">
+                            <span>CONECTA AL</span> <br>
+                            <span class="text-gradient">INSTANTE</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        En <strong class="text-white">MM2 Inteligente</strong> impulsamos a las empresas y profesionales para que transformen la manera en que atienden a sus clientes. Con solo acercar tu tarjeta inteligente NFC a cualquier celular y <span class="text-neoncyan font-semibold">sin descargar aplicaciones</span>, compartes tus enlaces más importantes en un solo toque.
+                    </p>
+
+                    <!-- Botones de acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+                        <a href="https://wa.me/5218689071142?text=%C2%A1Hola%20MM2%20Inteligente!%20Me%20interesa%20cotizar%20una%20tarjeta%20inteligente%20con%20chip%20NFC%20para%20conectar%20al%20instante." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-whatsapp text-darkbg font-extrabold text-base sm:text-lg btn-whatsapp-glow">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Cotizar por WhatsApp</span>
+                        </a>
+                        <a href="#cotizar" class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl glass hover:bg-white/10 text-white font-semibold text-base sm:text-lg border border-white/15 transition-all">
+                            <span>Armar mi cotización</span>
+                            <i class="fa-solid fa-sliders text-neoncyan"></i>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores rápidos de confianza -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-white">0.5s</p>
+                            <p class="text-xs text-slate-400">Conexión inmediata</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-neoncyan">0 Apps</p>
+                            <p class="text-xs text-slate-400">Sin descargas extra</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-neonpurple">100%</p>
+                            <p class="text-xs text-slate-400">Personalizable</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Simulación Interactiva Tarjeta NFC + Notificación -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                    <!-- Resplandor focal detrás de la tarjeta -->
+                    <div class="absolute w-72 h-72 bg-gradient-to-tr from-neoncyan/20 to-neonpurple/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative w-full max-w-md flex flex-col items-center">
+                        
+                        <!-- Ondas NFC animadas -->
+                        <div class="absolute top-28 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 pointer-events-none">
+                            <div class="absolute inset-0 rounded-full border border-neoncyan/40 animate-ripple"></div>
+                            <div class="absolute inset-0 rounded-full border border-neonpurple/40 animate-ripple" style="animation-delay: 1.4s;"></div>
+                        </div>
+
+                        <!-- Tarjeta NFC Interactiva 3D -->
+                        <div id="interactive-card" class="nfc-card-3d card-micro-lines w-80 sm:w-96 h-52 sm:h-56 rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative z-20 cursor-pointer border border-neoncyan/40 animate-float select-none" title="Haz clic para simular el toque NFC">
+                            <!-- Reflejo diagonal sutil -->
+                            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.14] pointer-events-none"></div>
+                            
+                            <!-- Cabecera de la tarjeta con el isotipo Microchip M -->
+                            <div class="flex items-center justify-between relative z-10">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-lg bg-slate-950/90 border border-neoncyan/40 flex items-center justify-center p-1 shadow-md">
+                                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <linearGradient id="chipGradCard" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                                    <stop offset="0%" stop-color="#00f2fe"/>
+                                                    <stop offset="100%" stop-color="#a855f7"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <rect x="21" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="30.25" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="39.5" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="21" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="30.25" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="39.5" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="4" y="21" width="8" height="3.5" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="4" y="30.25" width="8" height="3.5" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="4" y="39.5" width="8" height="3.5" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="52" y="21" width="8" height="3.5" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="52" y="30.25" width="8" height="3.5" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="52" y="39.5" width="8" height="3.5" rx="1.5" fill="url(#chipGradCard)"/>
+                                            <rect x="13" y="13" width="38" height="38" rx="6" stroke="url(#chipGradCard)" stroke-width="4" fill="#090d16"/>
+                                            <path d="M21 42V22H25.2L32 32.5L38.8 22H43V42H38.8V29.2L32 39.4L25.2 29.2V42H21Z" fill="#ffffff"/>
+                                        </svg>
+                                    </div>
+                                    <div class="leading-tight">
+                                        <span class="font-display font-extrabold tracking-wide text-white text-sm block">MM2</span>
+                                        <span class="text-[10px] tracking-[0.18em] text-neoncyan uppercase block">INTELIGENTE</span>
+                                    </div>
+                                </div>
+                                <!-- Ícono Contactless / NFC -->
+                                <div class="w-9 h-9 rounded-full bg-neoncyan/10 border border-neoncyan/30 flex items-center justify-center">
+                                    <i class="fa-solid fa-wifi rotate-90 text-lg text-neoncyan animate-pulse"></i>
+                                </div>
+                            </div>
+
+                            <!-- Chip holográfico refinado -->
+                            <div class="flex items-center gap-4 my-auto relative z-10">
+                                <div class="w-12 h-9 rounded-lg bg-gradient-to-br from-cyan-200 via-slate-200 to-purple-300 opacity-90 border border-white/50 shadow-inner flex items-center justify-center relative overflow-hidden">
+                                    <div class="w-8 h-5 border border-slate-700/40 rounded-sm grid grid-cols-2">
+                                        <div class="border-r border-slate-700/30"></div>
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] text-slate-300 font-semibold tracking-[0.2em] uppercase block">Smart NFC Chip</span>
+                                    <span class="text-[10px] text-slate-400">iOS & Android Ready</span>
+                                </div>
+                            </div>
+
+                            <!-- Pie de la tarjeta -->
+                            <div class="flex items-end justify-between relative z-10">
+                                <div>
+                                    <p class="text-[10px] text-neoncyan uppercase tracking-widest font-semibold">Conecta al instante</p>
+                                    <p class="font-display font-bold text-white text-base sm:text-lg tracking-wide">CONECTA YA</p>
+                                </div>
+                                <span class="text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 text-slate-100 border border-white/15 backdrop-blur-sm">
+                                    Tócame <i class="fa-solid fa-hand-pointer ml-1 text-neoncyan"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Notificación flotante simulando respuesta del celular -->
+                        <div id="phone-notification" class="mt-6 w-80 sm:w-96 glass rounded-2xl p-4 border border-neoncyan/35 shadow-2xl transform transition-all duration-300">
+                            <div class="flex items-center gap-3.5">
+                                <div id="sim-icon-box" class="w-11 h-11 rounded-xl bg-whatsapp/20 border border-whatsapp/40 flex items-center justify-center text-whatsapp shrink-0 transition-colors">
+                                    <i id="sim-icon" class="fa-brands fa-whatsapp text-2xl"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-xs font-bold text-neoncyan uppercase tracking-wider">¡Conexión Exitosa!</p>
+                                        <span class="text-[10px] text-slate-400">0.5 seg</span>
+                                    </div>
+                                    <p id="sim-status-text" class="text-sm text-white font-medium truncate">Abriendo WhatsApp directo (868 907 1142)...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 mt-3 text-center">
+                            <i class="fa-solid fa-hand-pointer text-neoncyan mr-1"></i> Haz clic en la tarjeta para probar la experiencia NFC
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VITRINA VISUAL DE EXPERIENCIA REAL (IMAGEN PROMOCIONAL INTEGRADA) -->
+    <section class="py-8 sm:py-12 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Borde neón degradado -->
+            <div class="p-[1.5px] rounded-[2rem] bg-gradient-to-r from-neoncyan/60 via-neonpurple/60 to-neoncyan/60 shadow-2xl shadow-neoncyan/15">
+                <div class="glass rounded-[calc(2rem-1.5px)] p-3 sm:p-5 relative overflow-hidden">
+                    
+                    <!-- Contenedor de imagen con esquinas redondeadas -->
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+                        <!-- Imagen local 'web2 1w2.webp' (se muestra al guardar la foto en la misma carpeta del HTML) -->
+                        <img 
+                            src="web2 1w2.webp" 
+                            alt="MM2 Inteligente - Conecta al instante con tarjeta NFC en tu celular" 
+                            class="w-full h-auto max-h-[540px] object-cover block"
+                            onerror="this.style.display='none'; document.getElementById('banner-fallback').classList.remove('hidden');"
+                        >
+                        
+                        <!-- Ilustración interactiva estilizada cuando la imagen local aún no está en la carpeta (como en el Preview en línea) -->
+                        <div id="banner-fallback" class="hidden relative overflow-hidden bg-gradient-to-br from-slate-900 via-[#0d1424] to-indigo-950/90 p-6 sm:p-12">
+                            <!-- Destellos ambientales -->
+                            <div class="absolute -top-20 right-10 w-72 h-72 bg-neoncyan/15 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute -bottom-20 left-10 w-72 h-72 bg-neonpurple/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                                <!-- Lado izquierdo: Mensaje y marca -->
+                                <div class="lg:col-span-5 space-y-5 text-center lg:text-left">
+                                    <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10">
+                                        <div class="w-9 h-9 rounded-lg bg-slate-950 border border-neoncyan/40 flex items-center justify-center p-1">
+                                            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect x="21" y="4" width="3.5" height="8" rx="1.5" fill="#00f2fe"/>
+                                                <rect x="30.25" y="4" width="3.5" height="8" rx="1.5" fill="#00f2fe"/>
+                                                <rect x="39.5" y="4" width="3.5" height="8" rx="1.5" fill="#00f2fe"/>
+                                                <rect x="21" y="52" width="3.5" height="8" rx="1.5" fill="#a855f7"/>
+                                                <rect x="30.25" y="52" width="3.5" height="8" rx="1.5" fill="#a855f7"/>
+                                                <rect x="39.5" y="52" width="3.5" height="8" rx="1.5" fill="#a855f7"/>
+                                                <rect x="4" y="21" width="8" height="3.5" rx="1.5" fill="#00f2fe"/>
+                                                <rect x="4" y="30.25" width="8" height="3.5" rx="1.5" fill="#00f2fe"/>
+                                                <rect x="4" y="39.5" width="8" height="3.5" rx="1.5" fill="#00f2fe"/>
+                                                <rect x="52" y="21" width="8" height="3.5" rx="1.5" fill="#a855f7"/>
+                                                <rect x="52" y="30.25" width="8" height="3.5" rx="1.5" fill="#a855f7"/>
+                                                <rect x="52" y="39.5" width="8" height="3.5" rx="1.5" fill="#a855f7"/>
+                                                <rect x="13" y="13" width="38" height="38" rx="6" stroke="#00f2fe" stroke-width="4" fill="#090d16"/>
+                                                <path d="M21 42V22H25.2L32 32.5L38.8 22H43V42H38.8V29.2L32 39.4L25.2 29.2V42H21Z" fill="#ffffff"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-left leading-none">
+                                            <span class="font-display font-extrabold text-base text-white block">MM2</span>
+                                            <span class="text-[10px] tracking-[0.2em] text-neoncyan uppercase">INTELIGENTE</span>
+                                        </div>
+                                    </div>
+
+                                    <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                                        CONECTA AL <span class="text-gradient">INSTANTE</span>
+                                    </h3>
+                                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                        Acerca tu tarjeta NFC al teléfono de tu cliente y despliega al momento todos tus canales de venta y contacto.
+                                    </p>
+                                    <p class="text-[11px] text-slate-400 bg-white/5 border border-white/10 rounded-xl px-3 py-2 inline-block">
+                                        <i class="fa-solid fa-folder-open text-neoncyan mr-1"></i> Vista previa: al guardar <strong>web2 1w2.webp</strong> junto a este HTML se mostrará tu foto aquí.
+                                    </p>
+                                </div>
+
+                                <!-- Lado derecho: Escena gráfica de tarjeta NFC + Smartphone + Burbujas -->
+                                <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                                    <!-- Burbujas flotantes de redes y servicios -->
+                                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6">
+                                        <div class="w-12 h-12 rounded-full bg-whatsapp/20 border border-whatsapp/50 flex items-center justify-center text-whatsapp text-xl shadow-lg shadow-whatsapp/20">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-full bg-neonpurple/20 border border-neonpurple/50 flex items-center justify-center text-neonpurple text-xl shadow-lg shadow-neonpurple/20">
+                                            <i class="fa-brands fa-instagram"></i>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-full bg-neoncyan/20 border border-neoncyan/50 flex items-center justify-center text-neoncyan text-xl shadow-lg shadow-neoncyan/20">
+                                            <i class="fa-brands fa-tiktok"></i>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-full bg-neonpurple/20 border border-neonpurple/50 flex items-center justify-center text-neonpurple text-xl shadow-lg shadow-neonpurple/20">
+                                            <i class="fa-brands fa-facebook-f"></i>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-full bg-neoncyan/20 border border-neoncyan/50 flex items-center justify-center text-neoncyan text-xl shadow-lg shadow-neoncyan/20">
+                                            <i class="fa-brands fa-linkedin-in"></i>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-full bg-white/10 border border-white/30 flex items-center justify-center text-white text-lg shadow-lg">
+                                            <i class="fa-solid fa-utensils"></i>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-full bg-neoncyan/20 border border-neoncyan/50 flex items-center justify-center text-neoncyan text-lg shadow-lg">
+                                            <i class="fa-solid fa-link"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Representación visual de Smartphone + Tarjeta Negra NFC tocándose -->
+                                    <div class="relative flex items-center justify-center py-2">
+                                        <!-- Silueta Smartphone -->
+                                        <div class="w-44 h-64 rounded-[2rem] bg-slate-950 border-2 border-white/20 p-3 shadow-2xl flex flex-col justify-between relative">
+                                            <div class="w-14 h-1.5 bg-white/20 rounded-full mx-auto"></div>
+                                            <div class="my-auto text-center space-y-2">
+                                                <div class="w-12 h-12 mx-auto rounded-full bg-neoncyan/20 border border-neoncyan/50 flex items-center justify-center text-neoncyan">
+                                                    <i class="fa-solid fa-wifi rotate-90 text-xl"></i>
+                                                </div>
+                                                <p class="text-[11px] font-bold text-white uppercase tracking-wider">Enlace Detectado</p>
+                                                <p class="text-[10px] text-neoncyan">Abriendo perfil digital...</p>
+                                            </div>
+                                            <div class="h-2 w-16 bg-white/15 rounded-full mx-auto"></div>
+                                        </div>
+
+                                        <!-- Tarjeta Negra MM2 Inteligente inclinada sobre el teléfono -->
+                                        <div class="w-56 h-36 -ml-14 mt-10 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-950 to-black border border-neoncyan/50 p-4 shadow-2xl flex flex-col justify-between transform -rotate-6">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-display font-bold text-xs text-white tracking-wider">MM2 <span class="text-neoncyan">INTELIGENTE</span></span>
+                                                <i class="fa-solid fa-wifi rotate-90 text-neoncyan text-sm"></i>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[9px] text-slate-400 uppercase tracking-widest">NFC Black Edition</span>
+                                                <span class="w-2 h-2 rounded-full bg-whatsapp"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie descriptivo integrado al marco oscuro -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 px-2">
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+                            <span class="w-2.5 h-2.5 rounded-full bg-neoncyan animate-pulse shrink-0"></span>
+                            <span>Un solo toque abre al instante <strong class="text-white">WhatsApp, redes sociales, menú digital y enlaces clave</strong> en cualquier smartphone.</span>
+                        </div>
+                        <a href="#cotizar" class="text-xs font-bold text-neoncyan hover:underline shrink-0">
+                            Solicitar la mía <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: ¿PARA QUÉ SIRVE LA TARJETA CON CHIP NFC? -->
+    <section id="que-es" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de sección -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-neoncyan font-bold text-sm tracking-[0.2em] uppercase">El poder de un solo toque</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">
+                    ¿Para qué sirve una tarjeta con <span class="text-gradient">chip NFC</span>?
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    El chip NFC integrado dentro de tu tarjeta <strong class="text-white">MM2 Inteligente</strong> transmite información de forma inalámbrica al acercarla a cualquier smartphone Android o iPhone. Sin baterías, sin códigos QR borrosos y sin que tu cliente instale nada.
+                </p>
+            </div>
+
+            <!-- Grid de Usos y Funciones (Paleta unificada Cian & Morado) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- Card 1: WhatsApp Directo -->
+                <div class="glass-card rounded-3xl p-7 space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-neoncyan/15 border border-neoncyan/30 flex items-center justify-center text-neoncyan text-2xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">WhatsApp Directo al Instante</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Evita que tus clientes tengan que dictar o guardar tu número manualmente. Con un toque abren un chat directo contigo listo para cotizar o comprar.
+                    </p>
+                </div>
+
+                <!-- Card 2: Redes Sociales -->
+                <div class="glass-card rounded-3xl p-7 space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-neonpurple/15 border border-neonpurple/30 flex items-center justify-center text-neonpurple text-2xl">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Todas tus Redes Sociales</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Dirige a tus prospectos a tu Instagram, Facebook, TikTok, LinkedIn o YouTube en segundos para aumentar tus seguidores y comunidad real.
+                    </p>
+                </div>
+
+                <!-- Card 3: Menús Digitales y Catálogos -->
+                <div class="glass-card rounded-3xl p-7 space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-neoncyan/15 border border-neoncyan/30 flex items-center justify-center text-neoncyan text-2xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Menús Digitales y Catálogos</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Ideal para restaurantes, tiendas y servicios. Muestra tus productos, precios y promociones actualizadas al momento con solo acercar el teléfono.
+                    </p>
+                </div>
+
+                <!-- Card 4: Ubicación en Google Maps -->
+                <div class="glass-card rounded-3xl p-7 space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-neonpurple/15 border border-neonpurple/30 flex items-center justify-center text-neonpurple text-2xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Ubicación Exacta en Maps</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Facilita que lleguen a tu local, oficina o consultorio abriendo directamente la ruta en Google Maps o Waze sin errores de dirección.
+                    </p>
+                </div>
+
+                <!-- Card 5: Reseñas en Google -->
+                <div class="glass-card rounded-3xl p-7 space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-neoncyan/15 border border-neoncyan/30 flex items-center justify-center text-neoncyan text-2xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Más Reseñas de 5 Estrellas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aumenta la reputación de tu negocio pidiendo reseñas en Google al finalizar una venta: tu cliente solo acerca su celular y califica.
+                    </p>
+                </div>
+
+                <!-- Card 6: Contacto vCard y Pagos -->
+                <div class="glass-card rounded-3xl p-7 space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-neonpurple/15 border border-neonpurple/30 flex items-center justify-center text-neonpurple text-2xl">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Guardar Contacto y Enlaces VIP</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Guarda tu nombre, puesto, correo, sitio web y datos de transferencia directamente en la agenda del teléfono de tu cliente con un clic.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: ¿CÓMO FUNCIONA? EN 3 PASOS -->
+    <section id="como-funciona" class="py-20 bg-slate-950/60 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-neonpurple font-bold text-sm tracking-[0.2em] uppercase">Sencillo, rápido y sin rodeos</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">
+                    ¿Cómo funciona <span class="text-gradient">MM2 Inteligente</span>?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Línea conectora en desktop -->
+                <div class="hidden md:block absolute top-14 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-neoncyan via-neonpurple to-neoncyan opacity-35"></div>
+
+                <!-- Paso 1 -->
+                <div class="glass rounded-3xl p-8 text-center relative z-10 border border-white/10">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-neoncyan to-blue-600 text-darkbg font-display font-extrabold text-2xl flex items-center justify-center mb-6 shadow-lg shadow-neoncyan/25">
+                        1
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Personaliza tu Tarjeta</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Diseñamos tu tarjeta con el logotipo y estilo de tu marca, y programamos tu chip NFC con tus enlaces clave (WhatsApp, catálogo, redes o web).
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="glass rounded-3xl p-8 text-center relative z-10 border border-white/10">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-neonpurple to-indigo-600 text-white font-display font-extrabold text-2xl flex items-center justify-center mb-6 shadow-lg shadow-neonpurple/25">
+                        2
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Acércala al Celular</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Cuando estés frente a un cliente, simplemente acerca tu tarjeta <strong class="text-white">MM2 Inteligente</strong> a la parte superior o trasera de su smartphone.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="glass rounded-3xl p-8 text-center relative z-10 border border-white/10">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-neoncyan to-neonpurple text-darkbg font-display font-extrabold text-2xl flex items-center justify-center mb-6 shadow-lg shadow-neoncyan/25">
+                        3
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Conecta y Vende al Instante</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        En menos de un segundo se abrirá tu información en su pantalla. Sin aplicaciones, sin esperas y proyectando una imagen totalmente innovadora.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: BENEFICIOS PARA TU NEGOCIO -->
+    <section id="beneficios" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-neoncyan/20 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <div class="space-y-6">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-neonpurple/20 text-neonpurple text-xs font-bold uppercase tracking-widest">
+                            Ventaja Competitiva
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+                            Haz que atender bien sea lo más <span class="text-gradient">fácil de tu negocio</span>
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            Las tarjetas de papel tradicionales terminan en la basura o olvidadas en un bolsillo. Con <strong class="text-white">MM2 Inteligente</strong> eliminas rodeos y logras que cada interacción se convierta en una oportunidad real de venta.
+                        </p>
+
+                        <ul class="space-y-4 pt-2">
+                            <li class="flex items-start gap-3.5">
+                                <div class="w-6 h-6 rounded-full bg-neoncyan/20 text-neoncyan flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-white block">Cero gastos en reimpresiones</strong>
+                                    <span class="text-sm text-slate-400">Una sola tarjeta inteligente reemplaza miles de tarjetas de cartón desechables.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <div class="w-6 h-6 rounded-full bg-neoncyan/20 text-neoncyan flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-white block">Actualización flexible de enlaces</strong>
+                                    <span class="text-sm text-slate-400">Si cambias de número, promoción o catálogo, tu tarjeta sigue funcionando sin tener que fabricar una nueva.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <div class="w-6 h-6 rounded-full bg-neoncyan/20 text-neoncyan flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-white block">Impacto visual inmediato</strong>
+                                    <span class="text-sm text-slate-400">Diferénciate de tu competencia proyectando modernidad, profesionalismo y tecnología desde el primer segundo.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Panel visual de comparación simétrico -->
+                    <div class="space-y-5">
+                        <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/70 border border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                                    <i class="fa-regular fa-file-lines"></i> Antes • Tarjeta Tradicional
+                                </span>
+                                <span class="w-6 h-6 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                El cliente tiene que teclear tu número manualmente, suele perder la tarjeta, no puede ver tus productos al instante y cuesta dinero reimprimir cada vez que cambias un dato.
+                            </p>
+                        </div>
+
+                        <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-neoncyan/15 via-slate-900 to-neonpurple/15 border border-neoncyan/50 shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-neoncyan flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt"></i> Ahora • Tarjeta MM2 Inteligente
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-neoncyan/20 text-neoncyan border border-neoncyan/30 text-xs font-bold">
+                                    10x Más Efectiva
+                                </span>
+                            </div>
+                            <p class="text-base text-white font-medium mb-4 leading-relaxed">
+                                Un solo toque y tu cliente ya está en tu WhatsApp, viendo tu catálogo o guardando tu contacto.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs px-3 py-1 rounded-lg bg-white/10 text-slate-200"><i class="fa-brands fa-apple mr-1 text-neoncyan"></i> Compatible iOS</span>
+                                <span class="text-xs px-3 py-1 rounded-lg bg-white/10 text-slate-200"><i class="fa-brands fa-android mr-1 text-neoncyan"></i> Compatible Android</span>
+                                <span class="text-xs px-3 py-1 rounded-lg bg-white/10 text-slate-200"><i class="fa-solid fa-infinity mr-1 text-neonpurple"></i> Uso Ilimitado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: COTIZADOR INTERACTIVO DIRECTO A WHATSAPP -->
+    <section id="cotizar" class="py-20 lg:py-28 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-neoncyan font-bold text-sm tracking-[0.2em] uppercase">¿Listo para dar el siguiente paso?</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">
+                    Cotiza tu tarjeta <span class="text-gradient">MM2 Inteligente</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+                    Configura el estilo que buscas y envía tu solicitud directamente al WhatsApp <strong class="text-white">868 907 1142</strong> en un clic.
+                </p>
+            </div>
+
+            <div class="glass rounded-3xl p-6 sm:p-10 border border-white/15 shadow-2xl">
+                <form id="quote-form" class="space-y-7">
+                    
+                    <!-- Selección de Modelo / Acabado con Muestras Visuales -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-200 mb-3">1. Elige el estilo de tu tarjeta NFC:</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            
+                            <!-- Opción 1: Clásica Inteligente -->
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="cardType" value="Clásica Inteligente (PVC Mate Personalizada)" class="peer sr-only" checked>
+                                <div class="p-5 rounded-2xl border border-white/15 bg-slate-900/60 peer-checked:border-neoncyan peer-checked:bg-neoncyan/10 peer-checked:shadow-lg peer-checked:shadow-neoncyan/15 transition-all h-full flex flex-col justify-between">
+                                    <div>
+                                        <!-- Muestra visual de acabado PVC Blanco Mate -->
+                                        <div class="w-full h-24 rounded-xl bg-gradient-to-br from-slate-100 via-white to-slate-200 p-3.5 mb-4 flex flex-col justify-between shadow-inner border border-white/60 relative overflow-hidden">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-display font-extrabold text-[10px] tracking-widest text-slate-900">MM2 NFC</span>
+                                                <i class="fa-solid fa-wifi rotate-90 text-xs text-slate-700"></i>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-500">PVC Blanco Mate</span>
+                                                <i class="fa-solid fa-qrcode text-sm text-slate-800"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-between mb-1.5">
+                                            <p class="font-display font-bold text-white text-base">Clásica Inteligente</p>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-neoncyan/20 text-neoncyan">Popular</span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">
+                                            Tarjeta PVC blanca con tu logo, código QR de respaldo y enlace directo a tus redes o contacto.
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Opción 2: Acabado Premium -->
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="cardType" value="Acabado Premium (Diseño Doble Cara Ejecutivo)" class="peer sr-only">
+                                <div class="p-5 rounded-2xl border border-white/15 bg-slate-900/60 peer-checked:border-neonpurple peer-checked:bg-neonpurple/10 peer-checked:shadow-lg peer-checked:shadow-neonpurple/15 transition-all h-full flex flex-col justify-between">
+                                    <div>
+                                        <!-- Muestra visual de acabado Black / Ejecutivo -->
+                                        <div class="w-full h-24 rounded-xl bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 p-3.5 mb-4 flex flex-col justify-between shadow-inner border border-neonpurple/40 relative overflow-hidden">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-display font-extrabold text-[10px] tracking-widest text-neoncyan">MM2 VIP</span>
+                                                <i class="fa-solid fa-wifi rotate-90 text-xs text-neonpurple"></i>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Doble Cara Full Color</span>
+                                                <div class="w-5 h-3.5 rounded-sm bg-gradient-to-r from-cyan-300 to-purple-400 opacity-80"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-between mb-1.5">
+                                            <p class="font-display font-bold text-white text-base">Acabado Premium</p>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-neonpurple/20 text-neonpurple">VIP</span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">
+                                            Diseño gráfico 100% a tu gusto a doble cara (negra, color o estilo ejecutivo) con perfil digital completo.
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Opción 3: Paquete Empresas -->
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="cardType" value="Paquete Empresas / Equipos de Venta" class="peer sr-only">
+                                <div class="p-5 rounded-2xl border border-white/15 bg-slate-900/60 peer-checked:border-neoncyan peer-checked:bg-neoncyan/10 peer-checked:shadow-lg peer-checked:shadow-neoncyan/15 transition-all h-full flex flex-col justify-between">
+                                    <div>
+                                        <!-- Muestra visual de Pack Corporativo -->
+                                        <div class="w-full h-24 rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-cyan-950 p-3.5 mb-4 flex flex-col justify-between shadow-inner border border-neoncyan/30 relative overflow-hidden">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-display font-extrabold text-[10px] tracking-widest text-white">MM2 TEAMS</span>
+                                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-neoncyan/20 text-neoncyan font-bold">+5 pzas</span>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-300">Identidad Corporativa</span>
+                                                <i class="fa-solid fa-layer-group text-xs text-neoncyan"></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-between mb-1.5">
+                                            <p class="font-display font-bold text-white text-base">Paquete Empresas</p>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-neoncyan/20 text-neoncyan">Mayoreo</span>
+                                        </div>
+                                        <p class="text-xs text-slate-400 leading-relaxed">
+                                            Tarjetas personalizadas para todo tu equipo de asesores, fuerza de ventas o sucursales.
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- Cantidad y Nombre de Negocio -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="quantity" class="block text-sm font-semibold text-slate-200 mb-2">2. Cantidad aproximada:</label>
+                            <select id="quantity" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/15 text-white focus:outline-none focus:border-neoncyan">
+                                <option value="1 tarjeta individual">1 tarjeta individual</option>
+                                <option value="2 a 5 tarjetas">2 a 5 tarjetas</option>
+                                <option value="6 a 15 tarjetas (Equipo)">6 a 15 tarjetas (Equipo)</option>
+                                <option value="Más de 15 tarjetas (Corporativo)">Más de 15 tarjetas (Corporativo)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="businessName" class="block text-sm font-semibold text-slate-200 mb-2">3. Tu nombre o negocio (opcional):</label>
+                            <input type="text" id="businessName" placeholder="Ej. Clínica Dental / Carlos Pérez" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-neoncyan">
+                        </div>
+                    </div>
+
+                    <!-- Enlace principal deseado -->
+                    <div>
+                        <label for="mainGoal" class="block text-sm font-semibold text-slate-200 mb-2">4. ¿Qué te gustaría compartir principalmente?</label>
+                        <select id="mainGoal" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/15 text-white focus:outline-none focus:border-neoncyan">
+                            <option value="WhatsApp directo + Redes Sociales">WhatsApp directo + Redes Sociales</option>
+                            <option value="Menú digital o Catálogo de productos">Menú digital o Catálogo de productos</option>
+                            <option value="Perfil completo (Contacto, Maps, Web y WhatsApp)">Perfil completo (Contacto, Maps, Web y WhatsApp)</option>
+                            <option value="Reseñas de Google para mi negocio">Reseñas de Google para mi negocio</option>
+                        </select>
+                    </div>
+
+                    <!-- Botón Enviar a WhatsApp -->
+                    <div class="pt-2">
+                        <button type="submit" class="w-full flex items-center justify-center gap-3 py-4 px-8 rounded-2xl bg-whatsapp hover:bg-emerald-400 text-darkbg font-display font-extrabold text-lg sm:text-xl btn-whatsapp-glow cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+                            <span>Enviar Cotización por WhatsApp (868 907 1142)</span>
+                        </button>
+                        <p class="text-center text-xs text-slate-400 mt-3">
+                            <i class="fa-solid fa-lock text-neoncyan mr-1"></i> Atención personalizada al instante. No requiere pago previo para cotizar.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-slate-950/90 py-12 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-neoncyan/40 flex items-center justify-center p-1.5">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="chipGradFooter" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00f2fe"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="21" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="30.25" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="39.5" y="4" width="3.5" height="8" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="21" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="30.25" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="39.5" y="52" width="3.5" height="8" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="4" y="21" width="8" height="3.5" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="4" y="30.25" width="8" height="3.5" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="4" y="39.5" width="8" height="3.5" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="52" y="21" width="8" height="3.5" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="52" y="30.25" width="8" height="3.5" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="52" y="39.5" width="8" height="3.5" rx="1.5" fill="url(#chipGradFooter)"/>
+                        <rect x="13" y="13" width="38" height="38" rx="6" stroke="url(#chipGradFooter)" stroke-width="4" fill="#090d16"/>
+                        <path d="M21 42V22H25.2L32 32.5L38.8 22H43V42H38.8V29.2L32 39.4L25.2 29.2V42H21Z" fill="url(#chipGradFooter)"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg text-white block leading-none">MM2</span>
+                    <span class="text-[11px] text-neoncyan tracking-[0.2em] uppercase">INTELIGENTE</span>
+                </div>
+            </div>
+
+            <p class="text-slate-400 text-sm text-center">
+                © <span id="current-year">2026</span> MM2 Inteligente. Soluciones de conectividad NFC para negocios y profesionales.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/5218689071142?text=%C2%A1Hola%20MM2%20Inteligente!%20Me%20interesa%20cotizar%20una%20tarjeta%20inteligente%20con%20chip%20NFC%20para%20conectar%20al%20instante." target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-whatsapp hover:underline flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WhatsApp: 868 907 1142</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE ÚNICO DE WHATSAPP (PARTE INFERIOR DERECHA) -->
+    <a id="floating-whatsapp" href="https://wa.me/5218689071142?text=%C2%A1Hola%20MM2%20Inteligente!%20Me%20interesa%20cotizar%20una%20tarjeta%20inteligente%20con%20chip%20NFC%20para%20conectar%20al%20instante." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-whatsapp text-darkbg font-bold px-4 sm:px-5 py-3 rounded-full shadow-2xl btn-whatsapp-glow">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm font-extrabold">WhatsApp: 868 907 1142</span>
+    </a>
+
+    <!-- Notificación Toast visual -->
+    <div id="toast-message" class="hidden fixed bottom-20 right-5 z-50 glass border border-neoncyan/50 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm max-w-xs">
+        <p id="toast-text"></p>
+    </div>
+
+    <!-- JavaScript Interactivo -->
+    <script>
+        const WHATSAPP_NUMBER = "5218689071142";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Año actual en el footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Menú móvil toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Simulación interactiva de la tarjeta NFC en el Hero
+            const interactiveCard = document.getElementById('interactive-card');
+            const simStatusText = document.getElementById('sim-status-text');
+            const simIcon = document.getElementById('sim-icon');
+            const simIconBox = document.getElementById('sim-icon-box');
+            const phoneNotification = document.getElementById('phone-notification');
+
+            const simStates = [
+                {
+                    text: "Abriendo WhatsApp directo (868 907 1142)...",
+                    iconClass: "fa-brands fa-whatsapp text-2xl",
+                    boxClass: "w-11 h-11 rounded-xl bg-whatsapp/20 border border-whatsapp/40 flex items-center justify-center text-whatsapp shrink-0 transition-colors"
+                },
+                {
+                    text: "Guardando contacto VIP en la agenda...",
+                    iconClass: "fa-solid fa-address-card text-xl",
+                    boxClass: "w-11 h-11 rounded-xl bg-neoncyan/20 border border-neoncyan/40 flex items-center justify-center text-neoncyan shrink-0 transition-colors"
+                },
+                {
+                    text: "Abriendo Instagram y menú digital...",
+                    iconClass: "fa-solid fa-book-open text-xl",
+                    boxClass: "w-11 h-11 rounded-xl bg-neonpurple/20 border border-neonpurple/40 flex items-center justify-center text-neonpurple shrink-0 transition-colors"
+                },
+                {
+                    text: "Mostrando ruta exacta en Google Maps...",
+                    iconClass: "fa-solid fa-location-dot text-xl",
+                    boxClass: "w-11 h-11 rounded-xl bg-neoncyan/20 border border-neoncyan/40 flex items-center justify-center text-neoncyan shrink-0 transition-colors"
+                }
+            ];
+            let stateIndex = 0;
+
+            if (interactiveCard) {
+                interactiveCard.addEventListener('click', () => {
+                    stateIndex = (stateIndex + 1) % simStates.length;
+                    const current = simStates[stateIndex];
+                    simStatusText.textContent = current.text;
+                    simIcon.className = current.iconClass;
+                    simIconBox.className = current.boxClass;
+                    
+                    phoneNotification.classList.add('scale-[1.03]', 'border-neoncyan');
+                    setTimeout(() => {
+                        phoneNotification.classList.remove('scale-[1.03]', 'border-neoncyan');
+                    }, 350);
+                });
+
+                // Efecto de inclinación 3D suave al mover el mouse sobre la tarjeta
+                interactiveCard.addEventListener('mousemove', (e) => {
+                    const rect = interactiveCard.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -10;
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    interactiveCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+
+                interactiveCard.addEventListener('mouseleave', () => {
+                    interactiveCard.style.transform = '';
+                });
+            }
+
+            // Manejo del formulario cotizador rápido
+            const quoteForm = document.getElementById('quote-form');
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const cardType = document.querySelector('input[name="cardType"]:checked').value;
+                const quantity = document.getElementById('quantity').value;
+                const businessName = document.getElementById('businessName').value.trim();
+                const mainGoal = document.getElementById('mainGoal').value;
+
+                let message = `¡Hola *MM2 Inteligente*! Quiero cotizar mi tarjeta NFC:\n\n`;
+                if (businessName) {
+                    message += `• *Nombre / Negocio:* ${businessName}\n`;
+                }
+                message += `• *Tipo de tarjeta:* ${cardType}\n`;
+                message += `• *Cantidad:* ${quantity}\n`;
+                message += `• *Enlace principal:* ${mainGoal}\n\n`;
+                message += `¿Me podrían brindar información y precios?`;
+
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                
+                showToast("Abriendo WhatsApp (868 907 1142) con tu cotización...");
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            let toastTimeout;
+            function showToast(text) {
+                const toast = document.getElementById('toast-message');
+                const toastText = document.getElementById('toast-text');
+                toastText.textContent = text;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
